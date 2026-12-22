@@ -7,4 +7,3 @@ export async function GET() {
     commit: (process.env.VERCEL_GIT_COMMIT_SHA || "local").slice(0, 7),
   });
 }
-// health check route for the app, returns roll number, problem number, and commit hash
