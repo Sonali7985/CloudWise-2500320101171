@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CloudWise - Architecture</title>
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      color: #1e293b;
+      background: #ffffff;
+      margin: 36px;
+      line-height: 1.5;
+    }
+    h1 { color: #3730a3; margin: 0 0 6px; font-size: 26px; }
+    .meta {
+      color: #475569;
+      font-size: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 22px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #4f46e5;
+      color: #0f172a;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 14px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #eef2ff; color: #312e81; }
+    ul { margin: 8px 0 0 20px; }
+    li { margin-bottom: 5px; }
+    .footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>CloudWise — System Architecture</h1>
+  <div class="meta">
+    <strong>Student:</strong> Sonali Singh &nbsp;|&nbsp;
+    <strong>Roll No:</strong> 2500320101171 &nbsp;|&nbsp;
+    <strong>Section:</strong> CSE35 &nbsp;|&nbsp;
+    <strong>Problem:</strong> 2
+  </div>
+
+  <h2>1. Architecture Diagram</h2>
+  <pre>
++-------------------------------------------------------------------+
+|                        Browser / Client                           |
+|  / (Advisor)   /compare   /how-we-decide   /scenario/[id]  /health |
++---------------------------------+---------------------------------+
+                                  |
+                         HTTPS (Next.js App Router)
+                                  v
++-------------------------------------------------------------------+
+|              Next.js 16.5.3 Server (Vercel / Local)               |
+|                                                                   |
+|   +--------------------+   +-------------------+   +------------+  |
+|   |  /api/estimate     |   |  /api/scenarios   |   |  /health   |  |
+|   |  (Cost &amp; 24h       |   |  (GET list /      |   |  (Status   |  |
+|   |   elasticity calc) |   |   POST save)      |   |   JSON)    |  |
+|   +---------+----------+   +---------+---------+   +-----+------+  |
+|             |                        |                   |        |
++-------------|------------------------|-------------------|--------+
+              |                        |                   |
+              | (Recharts data)        v                   |
+              |         +------------------------------+   |
+              |         |   Neon PostgreSQL (Cloud DB) |   |
+              |         |  input_json, result_json,    |   |
+              |         |  created_at                  |   |
+              |         +------------------------------+   |
++-------------------------------------------------------------------+
+  </pre>
+
+  <h2>2. Layers &amp; Free-Tier Services</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Service</th>
+        <th>Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Frontend &amp; API</td>
+        <td>Vercel (Next.js App Router)</td>
+        <td>UI pages, cost &amp; 24h elasticity calculation, and <code>/health</code></td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td>Neon PostgreSQL</td>
+        <td>Stores saved scenarios (<code>input_json</code>, <code>result_json</code>)</td>
+      </tr>
+      <tr>
+        <td>Source &amp; CI/CD</td>
+        <td>GitHub</td>
+        <td>Version control and automatic deploys to Vercel</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Request Flow</h2>
+  <ul>
+    <li><strong>Advisor (<code>/</code>):</strong> User enters workload inputs or picks a preset and calls <code>/api/estimate</code>.</li>
+    <li><strong>Save (<code>/api/scenarios</code>):</strong> Saves scenario inputs and calculated results into Neon PostgreSQL.</li>
+    <li><strong>Compare &amp; Detail (<code>/compare</code>, <code>/scenario/[id]</code>):</strong> Reads saved records and renders comparison cards and charts.</li>
+    <li><strong>Methodology &amp; Health (<code>/how-we-decide</code>, <code>/health</code>):</strong> Shows decision rules and deployment/roll-number status.</li>
+  </ul>
+
+  <div class="footer">
+    Live: https://cloud-wise-2500320101171.vercel.app &nbsp;|&nbsp; Repo: Sonali7985/CloudWise-2500320101171
+  </div>
+</body>
+</html>
