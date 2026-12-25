@@ -2,160 +2,135 @@ import Link from "next/link";
 
 export default function HowWeDecidePage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 p-6 md:p-10">
+    <main className="min-h-screen bg-zinc-950 text-zinc-100 p-6 md:p-10">
       <div className="max-w-5xl mx-auto space-y-8">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
           <div>
-            <h1 className="text-3xl font-bold text-emerald-400">
-              How We Decide
-            </h1>
-            <p className="text-sm text-slate-400">
-              Methodology behind CloudWise model recommendations &amp; elasticity
+            <h1 className="text-3xl font-bold text-sky-400">How We Decide</h1>
+            <p className="text-sm text-zinc-400">
+              Simple logic behind model selection and cost estimates
             </p>
           </div>
           <nav className="flex gap-4 text-sm">
-            <Link href="/" className="text-slate-300 hover:text-white">
+            <Link href="/" className="text-zinc-300 hover:text-white">
               Advisor
             </Link>
-            <Link href="/compare" className="text-slate-300 hover:text-white">
+            <Link href="/compare" className="text-zinc-300 hover:text-white">
               Compare
             </Link>
             <Link
               href="/how-we-decide"
-              className="text-emerald-300 font-medium"
+              className="text-sky-400 font-medium"
             >
               How We Decide
             </Link>
-            <Link href="/health" className="text-slate-400 hover:text-white">
+            <Link href="/health" className="text-zinc-400 hover:text-white">
               /health
             </Link>
           </nav>
         </header>
 
         <section className="grid md:grid-cols-2 gap-6">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
-            <h2 className="text-xl font-semibold text-emerald-400">
-              1. Service Model Selection
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+            <h2 className="text-xl font-semibold text-sky-400">
+              1. Service Model (IaaS vs PaaS vs SaaS)
             </h2>
-            <p className="text-sm text-slate-300">
-              CloudWise chooses between <strong>IaaS</strong>,{" "}
-              <strong>PaaS</strong>, and <strong>SaaS</strong> based on
-              control needs and estimated monthly cost:
-            </p>
-            <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <ul className="space-y-2 text-sm text-zinc-300 list-disc list-inside">
               <li>
-                <strong>IaaS:</strong> Chosen when{" "}
-                <em>Need OS-level control</em> is checked, giving full access to
-                the VM, OS, and networking stack.
+                <strong>IaaS:</strong> Picked when you need OS-level access and
+                custom VM setup.
               </li>
               <li>
-                <strong>PaaS:</strong> Preferred when OS-level control is not
-                required — balances managed scaling with lower maintenance
-                overhead.
+                <strong>PaaS:</strong> Picked when you do not need OS control —
+                easier scaling and less maintenance.
               </li>
               <li>
-                <strong>SaaS:</strong> Compared as a per-user monthly license
-                benchmark to show when turnkey software is cheaper than building
-                and running infrastructure.
+                <strong>SaaS:</strong> Shown as a per-user monthly price for
+                quick comparison.
               </li>
             </ul>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
-            <h2 className="text-xl font-semibold text-emerald-400">
-              2. Deployment Model Selection
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+            <h2 className="text-xl font-semibold text-sky-400">
+              2. Deployment Model
             </h2>
-            <p className="text-sm text-slate-300">
-              Compliance and data-residency requirements directly determine
-              where workloads should run:
-            </p>
-            <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <ul className="space-y-2 text-sm text-zinc-300 list-disc list-inside">
               <li>
-                <strong>Public Cloud:</strong> Default when there is no campus
-                residency restriction, offering the lowest entry cost and
-                elastic scaling.
+                <strong>Public Cloud:</strong> Default choice when data can live
+                outside campus — lowest startup cost.
               </li>
               <li>
-                <strong>On-Premise / Private:</strong> Selected when{" "}
-                <em>Data must stay on campus</em> is enabled, keeping sensitive
-                records inside local infrastructure.
+                <strong>On-Premise:</strong> Picked when{" "}
+                <em>Data must stay on campus</em> is checked.
               </li>
             </ul>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
-            <h2 className="text-xl font-semibold text-emerald-400">
-              3. Monthly Cost Comparison
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+            <h2 className="text-xl font-semibold text-sky-400">
+              3. Monthly Cost Calculation
             </h2>
-            <p className="text-sm text-slate-300">
-              Every scenario estimates total monthly spend across five options
-              using your users, storage (GB), data egress (GB), and VM size:
-            </p>
-            <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <ul className="space-y-2 text-sm text-zinc-300 list-disc list-inside">
               <li>
-                <strong>On-Demand IaaS:</strong> Pay-as-you-go compute, storage,
-                and outbound bandwidth.
+                <strong>On-Demand IaaS:</strong> Hourly compute + storage + data
+                out.
               </li>
               <li>
-                <strong>Reserved IaaS:</strong> Discounted committed compute
-                pricing for steady baseline traffic.
+                <strong>Reserved IaaS:</strong> Lower compute rate for steady
+                traffic.
               </li>
               <li>
-                <strong>PaaS:</strong> Managed runtime and scaling fee bundled
-                with storage and egress.
-              </li>
-              <li>
-                <strong>SaaS &amp; On-Premise:</strong> Per-user subscription vs.
-                amortized hardware, power, and maintenance costs.
+                <strong>PaaS, SaaS &amp; On-Premise:</strong> Estimated from
+                your users, storage, egress, and VM size.
               </li>
             </ul>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
-            <h2 className="text-xl font-semibold text-emerald-400">
-              4. 24-Hour Elasticity Simulation
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-3">
+            <h2 className="text-xl font-semibold text-sky-400">
+              4. 24-Hour Elasticity Chart
             </h2>
-            <p className="text-sm text-slate-300">
-              Using the hourly RPS curve (e.g., College ERP daytime peak or Food
-              Delivery lunch/dinner spikes), CloudWise compares:
-            </p>
-            <ul className="space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <ul className="space-y-2 text-sm text-zinc-300 list-disc list-inside">
               <li>
-                <strong>Needed Instances:</strong> Minimum capacity required to
-                serve each hour&apos;s traffic.
+                <strong>Needed Instances:</strong> Capacity required for each
+                hour&apos;s traffic.
               </li>
               <li>
-                <strong>Running Instances:</strong> Auto-scaled capacity that
-                tracks demand across the day.
+                <strong>Running Instances:</strong> Auto-scaled count during
+                peak and off-peak hours.
               </li>
               <li>
-                <strong>Fixed Peak:</strong> Static provisioning sized for the
-                busiest hour — the gap gives your{" "}
-                <em>over-provision waste saved %</em>.
+                <strong>Fixed Peak:</strong> Keeping max servers on all day —
+                the difference gives waste saved %.
               </li>
             </ul>
           </div>
         </section>
 
-        <section className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-slate-300">
-            Ready to test your own workload or review saved estimates?
+        <section className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-zinc-300">
+            Test a new scenario or check saved comparisons:
           </p>
           <div className="flex gap-3 text-sm">
             <Link
               href="/"
-              className="px-4 py-2 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold"
+              className="px-4 py-2 rounded bg-sky-500 hover:bg-sky-400 text-zinc-950 font-semibold"
             >
               Open Advisor
             </Link>
             <Link
               href="/compare"
-              className="px-4 py-2 rounded bg-slate-800 hover:bg-slate-700 text-white font-medium"
+              className="px-4 py-2 rounded bg-zinc-800 hover:bg-zinc-700 text-white font-medium"
             >
               Compare Scenarios
             </Link>
           </div>
         </section>
+
+        <footer className="text-center text-xs text-zinc-500 border-t border-zinc-800 pt-4">
+          Sonali Singh · CSE35 · 2500320101171
+        </footer>
       </div>
     </main>
   );
